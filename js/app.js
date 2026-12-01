@@ -83,6 +83,20 @@
     });
   });
 
+  // Click anywhere on the slide (outside interactive controls) to advance
+  stage.addEventListener('click', (e) => {
+    if (e.button !== 0) return;
+    if (window.getSelection()?.toString()) return;
+    if (
+      e.target.closest(
+        'button, a, input, textarea, select, [contenteditable="true"], .presenter-bar, .part-progress, .notes-drawer'
+      )
+    ) {
+      return;
+    }
+    goToSlide(current + 1);
+  });
+
   // Keyboard navigation
   document.addEventListener('keydown', (e) => {
     if (e.target.isContentEditable) return;
